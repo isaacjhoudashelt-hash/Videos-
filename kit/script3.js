@@ -1,0 +1,47 @@
+const off={vis:0};
+export const cast3={obby:{kvo:['am_puck',1.16,1.08],kai:['am_puck',1.16,1.05],nana:['bf_isabella',.9,1.04],blaze:['am_onyx',.98,1.08],boss:['am_adam',.8,1.02]}};
+export const music3={obby:{key:2,bpm:132}};
+export const script3={
+obby:C=>{const K={vis:1,x:-1.9,z:0,y:0,ry:.4,hy:0,look:1},N={vis:1,x:1.9,z:0,y:0,ry:-.4,hy:0,look:-1},O={vis:1,x:0,z:0,y:0,ry:0,hy:0,look:0},at=(o,d,q={})=>({...o,x:o.x+(d||0),...q});
+return [
+['kvo',"Nobody has *ever* beaten this obby.",.15,[['whoosh',0]],{kai:{...O,f:'angry',pose:'hips'},nana:off,blaze:off,boss:off,cam:{p:[3,9,17],l:[0,3.6,0],zoom:.12,punch:0,fov:40}}],
+['kvo',"It has *ninety-nine* levels. I have fallen four *thousand* times.",.2,[],{kai:{...O,f:'flat',pose:'cross'},cam:C.cl(0)}],
+['kai',"Not *again!*",.55,[['whoosh',.1],['powerdown',.2]],{tag:'fall',kai:{...O,x:-60,f:'shock',pose:'cheer'},lines:1,cam:{p:[-60,13,7.5],l:[-60,0,.6],fov:44,punch:0}}],
+['blaze',"Give up, kid. Only *legends* get past level one.",.2,[['thud',0]],{kai:{...K,f:'sad',pose:'slump0'},blaze:{...N,f:'smug',pose:'cross'},cam:C.two}],
+['nana',"Is this the line for the *bathroom?*",.35,[['pop',0]],{quiet:1,kai:off,blaze:off,nana:{...O,f:'smile',pose:'idle'},cam:{...C.cl(0),zoom:.08}}],
+['kai',"*Grandma?!* What are you doing here?!",.12,[],{kai:{...K,f:'shock',pose:'shock'},nana:{...N,f:'smile',pose:'idle'},em:[['!','kai']],cam:C.two}],
+['nana',"You forgot your *lunch,* sweetie.",.2,[['sparkle',0]],{lunch:1,nana:{...N,ry:-.2,f:'happy',pose:'give'},cam:C.cl(1.9)}],
+['kai',"Grandma, *don't* step on the red one!",.15,[],{lunch:1,red:1,kai:{f:'panic',pose:'point'},nana:{...N,f:'smile',pose:'idle'},em:[['sweat','kai']],cam:C.two}],
+['nana',"Ooh. It's nice and *warm.*",.3,[['sizzle',0]],{lunch:1,red:2,quiet:1,nana:{...N,y:.55,f:'love',pose:'idle',ry:-.1,look:0},kai:{f:'shock',pose:'shock'},cam:C.two}],
+['blaze',"How is she still *alive?!*",.12,[['thud',0]],{red:0,kai:off,nana:off,blaze:{...O,f:'shock',pose:'up'},em:[['!','blaze']],lines:1,cam:{...C.cl(0,0,37),shake:.15}}],
+['nana',"I raised *four* boys. Nothing hurts me anymore.",.3,[],{lunch:1,red:2,blaze:off,nana:{...O,x:1.9,y:.55,f:'flat',pose:'hips'},cam:C.cl(1.9,.55)}],
+['kvo',"And then she started *jumping.*",.15,[['riser',.1]],{lunch:1,kai:{...K,f:'panic',pose:'idle'},blaze:{...K,x:-1.9,vis:0},nana:{...N,f:'angry',pose:'hips',ry:.3},cam:C.two}],
+['',"",2.5,[['boing',.02],['boing',.4],['boing',.78],['boing',1.16],['boing',1.54],['boing',1.92]],{tag:'hop',kai:off,nana:{...O,x:60,f:'happy',pose:'cheer',ry:.75},cam:C.hop}],
+['kai',"She's on level *fifty!*",.12,[['ding',0]],{kai:{...K,f:'shock',pose:'point'},blaze:{...N,f:'shock',pose:'idle',look:1,ry:.2},nana:off,em:[['!','kai']],cam:C.two}],
+['blaze',"I trained *six years* for this!",.2,[],{kai:off,blaze:{...O,f:'sad',pose:'hide'},em:[['sweat','blaze']],cam:C.cl(0,0,35)}],
+['kai',"Grandma, *slow down!*",.12,[],{blaze:off,kai:{...O,f:'panic',pose:'up'},cam:{...C.cl(0,0,37),shake:.1}}],
+['nana',"I can't! My *show* starts at four!",.2,[['boing',.1],['boing',.5],['boing',.9],['boing',1.3]],{tag:'hop',kai:off,nana:{...O,x:60,f:'happy',pose:'cheer',ry:.7},lines:1,cam:C.hopc}],
+['kai',"Watch out for the *spinner!*",.15,[['riser',0]],{nana:off,kai:{...O,f:'panic',pose:'point'},em:[['sweat','kai']],lines:1,cam:{...C.cl(0,0,37),shake:.12}}],
+['nana',"What spinner, dear?",.75,[['whoosh',.2],['clang',1.0]],{tag:'spin',kai:off,nana:{...O,x:100,f:'smile',pose:'idle'},cam:{p:[100,6.4,17],l:[100,3.6,0],fov:40,shake:.35,shakeAt:1.0}}],
+['blaze',"She *broke* it?!",.15,[['thud',0]],{nana:off,blaze:{...O,f:'shock',pose:'shock'},em:[['!','blaze']],lines:1,cam:{...C.cl(0,0,36),shake:.1}}],
+['nana',"Titanium *hip.*",.45,[['ding',0]],{blaze:off,tag:'broke',quiet:1,nana:{...O,x:100,f:'smug',pose:'hips'},cam:{...C.cl(100,0,32),zoom:.1}}],
+['kvo',"Level *ninety-nine.* The final boss.",.3,[['whoosh',0],['riser',.6]],{wp:1,quiet:1,nana:{...O,x:140,z:5,ry:PI(),f:'smile',pose:'idle'},boss:{vis:1,x:140,z:-4,y:0,ry:0,f:'angry',pose:'cross'},cam:C.boss}],
+['boss',"None shall *pass!*",.3,[['thud',0],['thud',.4]],{nana:off,boss:{f:'angry',pose:'up'},lines:1,cam:{...C.bcl,shake:.35}}],
+['nana',"Have you *eaten* today?",.35,[],{quiet:1,boss:off,nana:{...O,x:140,z:5,ry:0,f:'smile',pose:'idle'},cam:C.ncl}],
+['boss',"What?",.3,[],{quiet:1,nana:off,boss:{vis:1,f:'shock',pose:'idle'},em:[['?','boss']],cam:C.bcl}],
+['nana',"You look *skinny.*",.25,[],{quiet:1,boss:off,nana:{...O,x:140,z:5,f:'sad',pose:'hips'},cam:C.ncl}],
+['boss',"I had... a *cracker.*",.4,[['womp',-.1]],{quiet:1,nana:off,boss:{vis:1,f:'sad',pose:'shy'},cam:C.bcl}],
+['nana',"Sit *down.*",.15,[['thud',0]],{quiet:1,boss:off,nana:{...O,x:140,z:5,f:'angry',pose:'point'},cam:{...C.ncl,shake:.1}}],
+['boss',"Yes, ma'am.",.35,[['thud',.35]],{tag:'sit',quiet:1,nana:{...O,x:143.6,z:0,ry:-1,f:'smile',pose:'hips'},boss:{vis:1,f:'panic',pose:'idle'},cam:{...C.boss2,shake:.2,shakeAt:.35}}],
+['boss',"She cut the *crusts* off.",.5,[['sparkle',0]],{tag:'sit',sand:1,nana:{...O,x:143.6,z:0,ry:-.8,f:'happy',pose:'heart'},boss:{f:'love',pose:'eat'},em:[['hearts','boss']],cam:C.boss2}],
+['kvo',"And just like that, my grandma *won.*",.2,[['sparkle',0],['ding',.3]],{trophy:1,boss:off,nana:{...O,x:140,z:5,f:'happy',pose:'idle'},kai:off,conf:1,cam:{...C.ncl2,zoom:.08}}],
+['nana',"Oh good. A new *vase.*",.45,[['womp',-.05]],{trophy:1,quiet:1,nana:{f:'smile',pose:'idle'},cam:{...C.ncl2,zoom:.15}}],
+['blaze',"Please. *Teach* me.",.15,[['thud',0]],{blaze:{...K,f:'sad',pose:'heart'},nana:{...N,f:'smile',pose:'hips'},cam:C.two}],
+['nana',"First, pull up your *pants.*",.2,[],{nana:{...N,ry:-.2,f:'flat',pose:'point'},cam:C.cl(1.9)}],
+['blaze',"Yes, ma'am.",.3,[['pop',.2]],{nana:off,blaze:{...K,ry:.1,look:0,f:'panic',pose:'idle'},em:[['sweat','blaze']],cam:C.cl(-1.9)}],
+['kai',"Wait. Grandma. Where's my *lunch?*",.2,[],{blaze:off,kai:{...K,f:'smile',pose:'think'},nana:{...N,f:'smile',pose:'idle'},em:[['?','kai']],cam:C.two}],
+['boss',"Thank you, *Grandma!*",.4,[['thud',0]],{tag:'sit',sand:1,kai:off,nana:off,boss:{vis:1,f:'happy',pose:'eat'},em:[['hearts','boss']],cam:C.bsit}],
+['kai',"That was my *sandwich!*",.12,[],{boss:off,kai:{...O,x:-60,f:'angry',pose:'up'},em:[['anger','kai']],cam:{...C.cl(-60,0,37),shake:.1}}],
+['kai',"Not *again!*",.9,[['whoosh',.1],['powerdown',.2],['thud',1.3]],{tag:'fall',kai:{...O,x:-60,f:'shock',pose:'cheer'},lines:1,cam:{p:[-60,13,7.5],l:[-60,0,.6],fov:44,punch:0}}],
+]}};
+function PI(){return Math.PI}

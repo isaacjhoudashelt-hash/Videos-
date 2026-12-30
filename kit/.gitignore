@@ -1,0 +1,6 @@
+node_modules/
+voice/
+build/
+out/
+__pycache__/
+*.log

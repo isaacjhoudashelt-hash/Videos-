@@ -1,0 +1,10 @@
+const {chromium}=require('playwright-core'),http=require('http'),fs=require('fs'),{spawn}=require('child_process');
+const [,,name,mode,...a]=process.argv;
+(async()=>{const srv=http.createServer((q,r)=>{const p=__dirname+decodeURIComponent(q.url.split('?')[0]);fs.readFile(p,(e,d)=>{r.writeHead(e?404:200,{'content-type':p.endsWith('.js')?'text/javascript':p.endsWith('.html')?'text/html':'application/octet-stream'});r.end(d)})}).listen(0);
+const ex=fs.existsSync('/opt/pw-browsers/chromium/chrome-linux/chrome')?'/opt/pw-browsers/chromium/chrome-linux/chrome':fs.realpathSync('/opt/pw-browsers/chromium');
+const b=await chromium.launch({executablePath:ex,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage();p.on('console',m=>{if(m.type()=='error')console.log(m.text())});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://localhost:${srv.address().port}/page.html?v=${name}`);await p.waitForFunction('window.ready',null,{timeout:60000});
+if(mode=='still'){const L=await p.evaluate('L'),t0=Date.now();let n=0;for(const s of a){const[i,o]=s.split(':').map(Number);const f=Math.floor((L[i].t+(o||0))*30);fs.writeFileSync(`build/${name}_${String(n++).padStart(2,'0')}.jpg`,Buffer.from(await p.evaluate(`grab(${f})`),'base64'))}console.log('ms/frame',(Date.now()-t0)/n)}
+else{const N=await p.evaluate('N'),A=+a[0],B=Math.min(N,+a[1]||N),o=a[2];const ff=spawn('ffmpeg',['-y','-v','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:v','libx264','-preset','veryfast','-crf','18',o+'.tmp.mp4'],{stdio:['pipe','inherit','inherit']});
+ for(let f=A;f<B;f++){const d=Buffer.from(await p.evaluate(`grab(${f})`),'base64');if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();const c=await new Promise(r=>ff.on('close',r));if(c==0)fs.renameSync(o+'.tmp.mp4',o);console.log(name,'done',c)}
+await b.close();srv.close()})();

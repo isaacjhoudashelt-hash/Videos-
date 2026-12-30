@@ -1,0 +1,66 @@
+# Animation kit
+
+Makes vertical 1080x1920, 30 fps blocky 3D animated Shorts with voices, music, sound effects and one-word captions.
+
+## Steps
+1. `bash setup.sh` once per session.
+2. Pick the next number N (one higher than the biggest `scenesN.js`). Write `scriptN.js` and `scenesN.js`.
+   **Read `script19.js`, `scenes19.js`, `script20.js` and `scenes20.js` first and copy their structure.**
+3. `bash prep.sh N name1 name2`. It prints lines the speech check misheard and makes `build/sheet_NAME.jpg`. LOOK at the sheet.
+4. Fix problems. Redraw single shots with `node shoot.js NAME still 3:1.2 7:.5` (shot:seconds) -> `build/NAME_00.jpg`...
+5. `nohup bash render.sh NAME > NAME.log 2>&1 &`, one video at a time (2 CPUs), then poll for ALLDONE.
+6. Check `ffprobe` (h264 + aac, right length) and a contact sheet of the finished video before posting.
+
+## Hosting a finished video
+TikTok needs a public link. Put the day's files on a branch called `daily`, replacing yesterday's:
+in a new clone, `git checkout --orphan daily`, remove everything, add only today's mp4 files, commit, `git push -f origin daily`.
+Never force-push any other branch. Link: `https://raw.githubusercontent.com/isaacjhoudashelt-hash/Videos-/daily/FILE.mp4`
+(use simple lowercase-with-dashes names; check that it returns 200 first).
+
+## Saving work
+Commit new scripts, scenes, `main.js` and `STORIES.md` to the `kit` branch. Never commit voice/, build/, out/ or any
+account ids, emails, keys or analytics. This repository is public.
+
+## Script format
+`castN = {story:{speaker:[voice, pitch, speed]}}`, `musicN = {story:{key:0-6, bpm:108-120}}`,
+`scriptN = {story:C=>[ [speaker, "Text with one *big* word.", gapAfterSeconds, [['sfx', offset]], shot], ... ]}`
+- A negative sound offset counts from the end of the line. Speaker `''` with text `""` is a silent beat; the gap is its length.
+- shot: `set` 'hall' or 'class', one entry per character (`{vis,x,y,z,ry,f,pose,blush,shake}`), `cam`, `lines:1` speed lines,
+  `em:[['hearts','name']]`, plus any flags your scene reads. Character state CARRIES to the next shot, so reset everyone
+  (the `c()` helper with `off` does this).
+- Sound flags: `quiet:1` music off, `soft:1` soft piano and warm light (emotional part), `vol:.5` line volume,
+  `hb:[bpm0,bpm1,gain]` heartbeat, `rv:1` robot voice, `th:[['hero'|'tuba'|'disco'|'jig'|'box',gain]]` theme song.
+- Voices: am_puck am_eric am_liam am_michael am_adam am_onyx af_heart af_bella af_nova af_sky bf_emma bm_george.
+  Kids: pitch 1.12-1.36. Adults: .9-1.05. Speed 1.0-1.14.
+- Faces: smile happy sad angry shock panic smug flat love off.
+  Poses: idle talk wave point up shock hips hide shy cross think heart cheer slump0 slump carry push hold give give2 stoop.
+- Sounds: whoosh pop ding coin blip boing thud clang sparkle womp riser shrink powerdown rewind alarm sizzle splash fire
+  hum float bub honk quack bark clap laugh ooh aww.
+
+## Scene format
+Each story returns `{set0,C,cast,wipe,col,hook,update,overlay}`. `avatar({skin,shirt,pants,shoe,hair,face,print,extra})` from
+rb.js. `hair2`: fluffy spiky long pony bun. `goose()` from scenes13.js is the running-gag goose.
+Handy: `cl(x,y,fov)` close-up, `two`, `full`, `mkSets`, `tee`, `suit`, `soft`, `wr` (outlined text), `pill`, `proj`.
+
+## Known traps
+- `mat(color)` is shared. Never recolor it; clone the material first.
+- The hall wall blocks cameras farther than z=24. At z=24, x beyond about 4 is out of frame.
+- Hook banner: about 20 characters per line at size 104; use 80-90 for longer lines.
+- Over-the-head labels in the first shot must sit below the banner (y of at least 560).
+- Hats, buns and tall hair need the label and camera raised. Look at every shot.
+- Commands over 10 minutes get cut off, so render in the background.
+- `*word*` is emphasised: use one or two per line.
+
+## What works on this channel (update as new numbers come in)
+- Short titles: 2-4 words and one emoji. One simple rule, shown in the first 2 seconds.
+- A number over people's heads or a body that changes, getting worse and worse. Embarrassment and crush moments.
+- Funny first, then one honest emotional moment, then a quick gag. End soon after the problem is solved.
+- 30-45 seconds. Weaker: plain silly-creature stories and long titles.
+- Don't lean on the same twist every time. "The other person secretly has the same problem" was used in Don't Blush and
+  The Magnet, so avoid it for a while.
+
+## Rules
+- Original stories and characters only. Never use names, plots, lines or designs from other channels, games, films or shows.
+- Made for kids: no swearing (reword anything the speech check hears as a swear), violence, romance beyond a simple crush,
+  dangerous stunts kids could copy, brands or real people.
+- If a video has a problem you can't fix, don't post it.
