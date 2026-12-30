@@ -2,7 +2,7 @@
 # One-time setup in a fresh session (about 3-5 minutes). Run from the kit folder.
 set -e; cd "$(dirname "$0")"; mkdir -p voice/asr build out
 npm ci --silent
-python3 -c "import kokoro_onnx,sherpa_onnx,soundfile,scipy,numpy" 2>/dev/null || pip install -q --break-system-packages kokoro-onnx==0.6.1 sherpa-onnx==2.0.4 soundfile scipy numpy
+python3 -c "import kokoro_onnx,sherpa_onnx,pyworld,soundfile,scipy,numpy" 2>/dev/null || pip install -q --break-system-packages kokoro-onnx==0.6.1 sherpa-onnx==2.0.4 pyworld==0.3.5 soundfile scipy numpy
 K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -s voice/kokoro-v1.0.onnx ] || curl -fsSL -o voice/kokoro-v1.0.onnx $K/kokoro-v1.0.onnx
 [ -s voice/voices-v1.0.bin ] || curl -fsSL -o voice/voices-v1.0.bin $K/voices-v1.0.bin

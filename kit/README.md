@@ -5,7 +5,7 @@ Makes vertical 1080x1920, 30 fps blocky 3D animated Shorts with voices, music, s
 ## Steps
 1. `bash setup.sh` once per session.
 2. Pick the next number N (one higher than the biggest `scenesN.js`). Write `scriptN.js` and `scenesN.js`.
-   **Read `script19.js`, `scenes19.js`, `script20.js` and `scenes20.js` first and copy their structure.**
+   **Read `script20.js`, `scenes20.js`, `script21.js` and `scenes21.js` first and copy their structure.**
 3. `bash prep.sh N name1 name2`. It prints lines the speech check misheard and makes `build/sheet_NAME.jpg`. LOOK at the sheet.
 4. Fix problems. Redraw single shots with `node shoot.js NAME still 3:1.2 7:.5` (shot:seconds) -> `build/NAME_00.jpg`...
 5. `nohup bash render.sh NAME > NAME.log 2>&1 &`, one video at a time (2 CPUs), then poll for ALLDONE.
@@ -56,8 +56,16 @@ Handy: `cl(x,y,fov)` close-up, `two`, `full`, `mkSets`, `tee`, `suit`, `soft`, `
 - A number over people's heads or a body that changes, getting worse and worse. Embarrassment and crush moments.
 - Funny first, then one honest emotional moment, then a quick gag. End soon after the problem is solved.
 - 30-45 seconds. Weaker: plain silly-creature stories and long titles.
+- Best of the recent batch: Don't Blush and Big Head. Both follow ONE kid whose own body changes, with the consequence shown
+  in the first 6 seconds. The 31-37 second videos were finished more often than the 45-60 second ones.
+- Most people who leave do it in the first 4 seconds, so the first shot has to change something on screen.
+- Weaker: openings that introduce a list of people (The Battery Thief's suspects) and long "At My School..." titles.
 - Don't lean on the same twist every time. "The other person secretly has the same problem" was used in Don't Blush and
   The Magnet, so avoid it for a while.
+
+- Lines that start with a name ("Abe? My shoe?") get misheard. Start with a normal word instead ("What about my shoe?").
+- Captions sit at about y=1330. In close-ups keep shirt text low on the shirt, below the caption.
+- In `update`, make `.visible` a real true/false (`!!x`). An undefined value still draws the object.
 
 ## Rules
 - Original stories and characters only. Never use names, plots, lines or designs from other channels, games, films or shows.

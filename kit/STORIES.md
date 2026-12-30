@@ -49,3 +49,5 @@
 | 50 | The Magnet | yes |
 | 51 | The Price Tag | yes |
 | 52 | Volume 1 | yes |
+| 53 | Dont Get Jealous (jealous kids turn green, then into a frog) | yes (Dec 30, 2026) |
+| 54 | Too Many Arms (every yes grows an arm) | yes (Dec 30, 2026) |
