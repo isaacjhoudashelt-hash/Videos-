@@ -3,7 +3,7 @@ const off={vis:0};
 export const cast22={poster:{},lowpower:{fvo:['am_michael',1.17,1.1],finn:['am_michael',1.17,1.02],slow:['am_michael',1.05,.74],skye:['af_bella',1.1,1.04],dave:['am_puck',1.0,1.04],teach:['bf_emma',1.0,1.06]}};
 export const music22={poster:{key:0,bpm:100},lowpower:{key:2,bpm:114}};
 const O={vis:1,x:0,z:0,y:0,ry:0,hy:0,look:0},L=(x,ry)=>({vis:1,x,z:0,y:0,ry,hy:0,look:ry>0?1:-1}),A=L(-1.9,.4),B=L(1.9,-.4);
-export const script22={poster:C=>[['',"",1,[],{quiet:1,set:'none',poster:1,finn:{vis:1,x:-.75,y:0,z:0,ry:.18,hy:0,f:'happy',pose:'idle'},skye:{vis:0},dave:{vis:0},teach:{vis:0},pops:{vis:0},cam:{p:[0,5.2,13],l:[.25,4.75,0],fov:34,punch:0}}]],
+export const script22={poster:C=>[['',"",1,[],{quiet:1,set:'none',poster:1,finn:{vis:1,x:-.6,y:0,z:0,ry:.18,hy:0,f:'happy',pose:'idle'},skye:{vis:0},dave:{vis:0},teach:{vis:0},pops:{vis:0},cam:{p:[0,5.0,14],l:[.1,4.95,0],fov:34,punch:0}}]],
 lowpower:C=>{const c=q=>({set:'hall',finn:off,skye:off,dave:off,pops:off,teach:off,...q}),k=q=>({...c(q),set:'class'});return [
 ['fvo',"I turned on low power *mode.*",.12,[['pop',.28],['powerdown',.32]],c({sw:.32,g:[0,1,.34,.45],b:{finn:20},finn:{...O,f:'happy',pose:'wave'},cam:{...C.cl(0,0,38),zoom:.08,punch:0}})],
 ['slow',"*Hello.*",.3,[['laugh',-.05]],c({g:1,b:{finn:20},finn:{...O,f:'flat',pose:'idle'},cam:C.cl(0,0,35)})],
