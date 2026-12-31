@@ -51,6 +51,21 @@ Handy: `cl(x,y,fov)` close-up, `two`, `full`, `mkSets`, `tee`, `suit`, `soft`, `
 - Commands over 10 minutes get cut off, so render in the background.
 - `*word*` is emphasised: use one or two per line.
 
+## The regular cast (use them in every new story)
+The world: everybody has a battery over their head. It drops when they do things or feel big feelings.
+- **Finn**: the hero. Black fluffy hair, gray battery shirt, orange cuffs, blue jeans. Always low. Kind, dramatic, bad at planning.
+- **The goose**: always at 999%. Nobody knows why. Honks at the worst moment. Usually gets the last laugh.
+- **Dave**: best friend. Spiky orange hair, yellow I LOVE TALKING shirt. Never stops talking.
+- **Skye**: always near 100%. Goes to bed at eight.
+- **Grandpa Pops**: at 3% since 1980.
+- **Mia**: Dave's little sister. Her battery doesn't hold a charge well, and friends share theirs (see scenes19 `thief`).
+- **The teacher**: nameless, tired, funny.
+How to build them: `const b=scenes5.battery(S),cast=b.cast` (see `scenes22.js` lowpower and `scenes19.js` thief), then draw
+batteries with `batt()` from scenes19.js. Keep their looks the same every time. `graying()` in scenes22.js drains one
+character's colour.
+Real voice recordings: put them in `rec/STORY/07.wav` (the number is the script line) and audio.py uses them instead of the
+computer voice. Never commit rec/: this repository is public.
+
 ## What works on this channel (update as new numbers come in)
 - Short titles: 2-4 words and one emoji. One simple rule, shown in the first 2 seconds.
 - A number over people's heads or a body that changes, getting worse and worse. Embarrassment and crush moments.

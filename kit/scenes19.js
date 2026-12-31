@@ -57,3 +57,4 @@ blush(S){const sw=mkSets(S,['hall','class'],['STAY COOL','DRINK WATER','DO NOT P
   if(shot.h&&!shot.soft)for(const k in cast){const v=tv(shot.h,k,q,l);if(v>=97&&st[k].vis&&!(shot.ml&&shot.ml[1]<0)){x.fillStyle=`rgba(255,40,0,${.10+.08*Math.sin(t*20)})`;x.fillRect(0,0,1080,1920);break}}}
  }}
 };
+export{batt,val,GC};

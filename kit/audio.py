@@ -1,3 +1,4 @@
+import os
 import numpy as np,json,subprocess,soundfile as sf
 from kokoro_onnx import Kokoro
 import sing as SG
@@ -137,7 +138,11 @@ for name,v in V.items():
             backs.append((t,bk));segs.append((t,a));lines.append(dict(who=who,text=txt,t=round(t,3),d=round(d,3),end=round(t+d+gap,3),words=W));t+=d+gap;continue
         if who:
             vo,p,sp=v['cast'][who]
-            a,sr=K.create(txt.replace('*',''),voice=vo,speed=min(2,max(.5,sp/p)),lang='en-gb' if vo[0]=='b' else 'es' if vo[0]=='e' else 'en-us')
+            _rec=f'rec/{name}/{len(lines):02d}.wav'
+            if os.path.exists(_rec):
+                a,sr=sf.read(_rec);a=a.mean(1) if a.ndim>1 else a;p=v.get('recpitch',1)
+            else:
+                a,sr=K.create(txt.replace('*',''),voice=vo,speed=min(2,max(.5,sp/p)),lang='en-gb' if vo[0]=='b' else 'es' if vo[0]=='e' else 'en-us')
             ix=np.where(np.abs(a)>.012)[0];a=a[max(0,ix[0]-400):ix[-1]+1200]
             n=int(len(a)*R/sr/p);a=np.interp(np.linspace(0,len(a)-1,n),np.arange(len(a)),a)
             a=a/np.sqrt(np.mean(a[np.abs(a)>.02]**2))*.13;d=n/R
@@ -203,7 +208,7 @@ for name,v in V.items():
         for n,o in fx:
             s=sfx(n);k=max(0,int((l['t']+(o if o>=0 else (l['d'] or 0)+o)) *R));s=s[:len(fxb)-k];fxb[k:k+len(s)]+=s*(.26 if l['d'] and -.05<=o<l['d']-.1 else .42)
     env=[float(np.sqrt(np.mean(vox[int(f/30*R):int((f+1.5)/30*R)]**2))) for f in range(N)]
-    m=max(env);env=[round(min(1,e/m*1.5),2) for e in env]
+    m=max(env) or 1;env=[round(min(1,e/m*1.5),2) for e in env]
     duck=lp((np.abs(vox)>.02).astype(float),.0004)
     mus=music(t+1,v['key'],v['bpm']);n=min(len(mus),len(vox))
     mus=mus[:n]*(.17-.1*np.minimum(1,duck[:n]*1.5))

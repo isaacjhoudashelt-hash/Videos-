@@ -4,3 +4,8 @@ build/
 out/
 __pycache__/
 *.log
+rec/
+c.jpg
+c0.jpg
+node_modules
+voice
