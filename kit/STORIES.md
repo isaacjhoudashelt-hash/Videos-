@@ -53,3 +53,4 @@
 | 54 | Too Many Arms (every yes grows an arm) | yes (Dec 30, 2026) |
 | 55 | Black Hole Lasso (promo for a browser game) | yes (Dec 30, 2026) |
 | 56 | Low Power Mode (Finn turns gray to save battery, then his best friend has news) | no: waiting for a real voice recording. Don't post or remake it. |
+| 57 | 999% Battery (the goose bites Finn and they swap batteries; he learns she honks at night because she is lonely; then Grandpa Pops gets the 999%) | yes (Dec 31, 2026) |
