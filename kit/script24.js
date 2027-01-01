@@ -1,0 +1,62 @@
+const off={vis:0};
+// three stories written by the channel owner
+export const cast24={
+respawn:{noah:['am_puck',1.2,1.06],jo:['af_bella',1.14,1.04],princ:['am_onyx',.97,1.0],cook:['bf_emma',.94,.98]},
+health:{sam:['am_eric',1.2,1.06],ava:['af_heart',1.18,1.02],k1:['am_michael',1.24,1.04],k2:['af_nova',1.24,1.04],k3:['am_liam',1.24,1.04]},
+freeze:{zoe:['af_nova',1.24,1.06],leo:['am_liam',1.2,1.08],mia:['af_bella',1.16,1.06],lee:['bm_george',1.0,1.04]}};
+export const music24={respawn:{key:0,bpm:120},health:{key:4,bpm:112},freeze:{key:2,bpm:118}};
+const O={vis:1,x:0,z:0,y:0,ry:0,hy:0,look:0},L=(x,ry)=>({vis:1,x,z:0,y:0,ry,hy:0,look:ry>0?1:-1}),A=L(-1.9,.4),B=L(1.9,-.4),sit=(x,q)=>({...O,x,y:-.3,pose:'idle',...q});
+export const script24={
+respawn:C=>{const s=q=>({set:'stairs',noah:off,jo:off,princ:off,cook:off,pal:off,...q}),c=q=>({...s(q),set:'lunch'});return [
+['noah',"I fell down the stairs *again!*",.95,[['whoosh',.1],['boing',.45],['boing',.8],['boing',1.15],['boing',1.5],['pop',.28]],s({tumble:1,noah:{...O,f:'shock',pose:'up'},cam:{...C.st,zoom:.06,punch:0}})],
+['noah',"I *respawned.* Again.",.6,[['sparkle',0],['pop',.05]],c({seat:1,spk:.0,noah:sit(0,{f:'flat'}),jo:sit(-2.35,{f:'flat',ry:.2}),pal:sit(2.35,{f:'smile',ry:-.2}),cam:{...C.lu,zoom:.05}})],
+['jo',"That's the third time *today.*",.5,[['laugh',-.1]],c({seat:1,noah:sit(0,{f:'flat'}),jo:sit(-2.35,{f:'flat',ry:.35,look:1}),pal:sit(2.35,{f:'flat',ry:-.35,look:-1}),cam:C.lu})],
+['',"",1.45,[['whoosh',.5],['thud',.72],['pop',1.0]],c({trip:1,bag:1,noah:{...O,x:-3,z:4,ry:1.3,f:'smug',pose:'idle'},cam:C.fl})],
+['noah',"Oh no! Not my *milk!*",.6,[['sparkle',-.9],['splash',-.75]],c({seat:1,spk:0,milk:1,noah:sit(0,{f:'panic',pose:'up'}),jo:sit(-2.35,{f:'shock',ry:.35}),pal:sit(2.35,{f:'shock',ry:-.35}),cam:C.lu})],
+['jo',"Too many people! Squeeze *in!*",1.0,[['pop',.1],['pop',.35],['pop',.6],['pop',.85],['pop',1.1],['pop',1.35],['pop',1.6]],c({seat:1,milk:1,many:1,noah:sit(0,{f:'panic'}),jo:sit(-2.35,{f:'panic',pose:'up'}),pal:sit(2.35,{f:'panic',ry:-.2}),cam:{...C.lw,shake:.06}})],
+['',"",1.5,[['pop',0],['sparkle',0],['clang',.3]],c({seat:1,milk:1,many:2,horn:1,spk:0,quiet:1,noah:sit(-1.0,{f:'shock',ry:.3,look:1}),princ:{...O,x:.75,y:.85,z:1.1,f:'flat',pose:'idle'},jo:sit(-2.9,{f:'shock',ry:.3}),cam:{...C.lu,zoom:.04}})],
+['princ',"All right. Who *tripped* me?",.6,[],c({seat:1,milk:1,many:2,horn:1,quiet:1,noah:sit(-1.0,{f:'shock',ry:.3,look:1}),princ:{...O,x:.75,y:.85,z:1.1,f:'angry',pose:'idle'},jo:sit(-2.9,{f:'shock',ry:.3}),cam:{...C.lu,zoom:.08}})],
+['noah',"It wasn't me. It was the *banana!*",.25,[],c({quiet:1,noah:{...O,f:'panic',pose:'point'},cam:C.cl(0,0,38)})],
+['',"",1.8,[['riser',0],['womp',.7]],c({quiet:1,nana:1,cam:{...C.bn,zoom:.3}})],
+['',"",2.3,[['blip',.2],['blip',.65],['blip',1.1],['blip',1.55]],c({quiet:1,carry:1,many:3,jo:{...O,x:-1.2,z:1.5,f:'panic',pose:'carry'},noah:{...O,x:1.2,z:1.5,f:'panic',pose:'carry'},cam:C.wd})],
+['jo',"Yes! *Checkpoint* saved!",.9,[['whoosh',.05],['clang',.5],['ding',.62],['aww',.8]],c({bin:1,toss:1,jo:{...O,x:-2.3,ry:.4,f:'happy',pose:'point'},cam:C.two})],
+['',"",3.1,[['blip',.3],['blip',.75],['blip',1.2],['sparkle',1.55],['powerdown',1.95],['whoosh',2.35],['pop',2.8]],s({careful:1,quiet:1,noah:{...O,f:'smile',pose:'shy'},cam:{...C.st,zoom:.05}})],
+['cook',"Welcome *back,* Noah.",1.3,[['sparkle',-1.5],['laugh',-.05]],c({seat:1,spk:0,sp2:1,capY:1610,noah:sit(-1.0,{f:'flat'}),cook:{...O,x:1.75,ry:-.25,f:'happy',pose:'idle',look:-1},cam:{...C.lu,zoom:.08}})],
+]},
+health:C=>{const h=q=>({set:'hall',sam:off,ava:off,k1:off,k2:off,k3:off,...q}),c=q=>({...h(q),set:'lunch'});return [
+['sam',"Why is my health bar *red?!*",.2,[['alarm',0],['blip',.5],['blip',1.0]],h({b:{sam:[40,6,.25,.5]},beep:1,sam:{...O,f:'panic',pose:'up'},lines:1,cam:{...C.cl(0,.1,38),shake:.12,punch:0}})],
+['sam',"Wait. Why do I even *have* a health bar?",.2,[['rewind',-2.2]],h({b:{sam:100},tag:'5 MINUTES AGO',sam:{...O,f:'flat',pose:'think'},cam:{...C.full,zoom:.08}})],
+['ava',"Everybody has *one.*",.15,[['ding',.2]],h({cr:1,crb:1,b:{ava:97},ava:{...O,z:1.2,f:'happy',pose:'wave'},cam:C.wd})],
+['',"",.95,[['whoosh',.25],['clang',.5]],h({bump:1,b:{sam:[100,98,.5,.15]},pt:{sam:['-2',.5]},sam:{...O,x:-1.6,ry:1.4,f:'smile',pose:'wave'},cam:C.two})],
+['ava',"Ouch. Minus *two.*",.35,[],h({b:{ava:97},ava:{...O,f:'sad',pose:'shy'},cam:C.cl(0,.1,37)})],
+['k1',"Nice *shoes,* Sam!",.5,[['sparkle',-.05],['ding',.1]],c({b:{sam:[98,120,'e',.35],k1:72},pt:{sam:['+22','e']},k1:{...A,f:'happy',pose:'point'},sam:{...B,f:'smile',pose:'shy'},cam:C.two})],
+['',"",1.5,[['whoosh',.5],['thud',.8],['ooh',.95]],h({cr:1,fallf:.5,b:{sam:[100,55,.8,.25]},pt:{sam:['-45',.8]},sam:{...O,z:0,f:'happy',pose:'idle'},cam:C.wd})],
+['sam',"Please don't *laugh!*",.75,[['laugh',-.25]],h({b:{sam:[55,32,'e',.5]},flick:1,pt:{sam:['-23','e']},sam:{...O,f:'sad',pose:'up'},cam:C.cl(0,.1,38)})],
+['ava',"Here. Take some of *mine.*",.7,[['ding',.7]],h({soft:1,quiet:1,flow:['ava','sam'],b:{ava:[97,60,.6,.9],sam:[32,50,.6,.9]},ava:{...A,f:'smile',pose:'give'},sam:{...B,f:'sad',pose:'give2'},cam:{...C.two,zoom:.08}})],
+['ava',"Helping costs me a *little.*",.6,[],h({soft:1,quiet:1,b:{ava:60},ava:{...O,f:'smile',pose:'shy'},cam:{...C.cl(0,.1,37),zoom:.08}})],
+['sam',"But they won't *stop!* I'm almost at *zero!*",.3,[['laugh',.2],['laugh',1.1],['alarm',1.6]],h({ha:1,b:{sam:[50,5,.2,1.7]},beep:1,sam:{...O,f:'panic',pose:'hide'},cam:{...C.cl(0,.1,38),shake:.08}})],
+['',"",1.7,[['blip',.1],['blip',.6],['blip',1.1],['thud',.3]],h({sitd:1,quiet:1,beep:1,b:{sam:5},sam:{...O,f:'sad',pose:'slump0'},cam:{...C.full,zoom:.14}})],
+['',"",1.3,[['blip',.1],['blip',.35],['blip',.6]],h({cr:1,crb:1,quiet:1,walk:1,cam:C.wd})],
+['k1',"Hey. You're *funny.*",.25,[['ding',-.1]],h({soft:1,quiet:1,b:{sam:[5,30,'e',.15],k1:70},k1:{...A,f:'smile',pose:'wave'},sam:{...B,f:'sad',pose:'idle'},cam:C.two})],
+['k2',"You're really *kind.*",.25,[['ding',-.1]],h({soft:1,quiet:1,b:{sam:[30,55,'e',.15],k2:81},k2:{...A,f:'happy',pose:'heart'},sam:{...B,f:'smile',pose:'idle'},cam:C.two})],
+['k3',"You're a really good *friend.*",.25,[['ding',-.1]],h({soft:1,quiet:1,b:{sam:[55,80,'e',.15],k3:66},k3:{...A,f:'happy',pose:'up'},sam:{...B,f:'love',pose:'idle',blush:1},cam:C.two})],
+['ava',"And you are so *brave.*",.9,[['sparkle',-.1],['powerdown',.15]],h({soft:1,quiet:1,flow:['ava','sam'],b:{sam:[80,100,.4,.7],ava:[60,4,.4,1.2]},ava:{...A,f:'smile',pose:'give'},sam:{...B,f:'love',pose:'give2'},cam:{...C.two,zoom:.1}})],
+['',"",1.8,[['blip',.1],['blip',.5],['blip',.9],['blip',1.3]],h({soft:1,quiet:1,beep:1,b:{ava:4},ava:{...O,f:'sad',pose:'slump0'},cam:{...C.cl(0,.1,37),zoom:.1}})],
+['sam',"Your turn to *heal.*",2.4,[['ding',.25],['sparkle',.4],['aww',.5],['coin',.95]],h({soft:1,cook:1,lv:.95,b:{sam:100,ava:[4,100,'e',.7]},sam:{...A,f:'love',pose:'give'},ava:{...B,f:'love',pose:'give2'},cam:{...C.two,zoom:.1}})],
+]},
+freeze:C=>{const k=q=>({set:'class',zoe:off,leo:off,mia:off,lee:off,princ:off,...q});return [
+['zoe',"Mia, why is Mr. Lee *frozen?*",.5,[['powerdown',.55]],k({fz:{lee:.55},chalk:1,lee:{...O,f:'happy',pose:'talk'},cam:{...C.full,zoom:.08,punch:0}})],
+['leo',"I pressed *pause!* And he *stopped!*",.3,[['blip',.5]],k({con:'leo',leo:{...O,f:'happy',pose:'carry'},cam:C.cl(0,-.1,39)})],
+['mia',"Leo. Give me that *controller.*",.4,[],k({fz:{lee:0},chalk:1,wv:1,lee:{...O,x:1.4,ry:-.2,f:'happy',pose:'talk'},leo:{...O,x:-1.9,z:.8,ry:.9,f:'smug',pose:'wave'},cam:C.two})],
+['leo',"Pause. Play. Pause. *Play!*",.35,[['blip',.05],['blip',.5],['blip',1.0],['blip',1.5],['laugh',-.1]],k({tog:1,cr:1,cheer:1,chalk:1,con:'leo',lee:{...O,x:1.7,z:-.6,ry:-.2,f:'happy',pose:'talk'},leo:{...O,x:-1.8,z:.8,ry:.4,f:'happy',pose:'carry'},cam:{...C.two,zoom:.06}})],
+['',"",1.5,[['clang',.1],['whoosh',.35],['thud',.85],['thud',.95],['thud',1.05]],k({slide:1,dive:1,cam:C.dv})],
+['lee',"Why is everyone on the *floor?*",.8,[['pop',-1.9]],k({dive:2,quiet:1,chalk:1,lee:{...O,z:-1.6,f:'flat',pose:'hips'},cam:C.dv})],
+['',"",1.5,[['blip',.9]],k({sneak:1,quiet:1,con:'leo',leo:{...O,f:'smug',pose:'carry'},cam:{...C.cl(0,-.1,39),zoom:.05}})],
+['leo',"Oops! That's the *wrong* one.",.7,[['blip',-1.15],['powerdown',-1.1],['womp',.05]],k({door:1,fz:{lee:0,princ:.15},con:'leo',chalk:1,leo:{...O,x:-2.3,z:1.4,ry:.3,f:'panic',pose:'carry'},lee:{...O,x:-.1,z:-2.4,f:'flat',pose:'hips'},princ:{...O,x:2.3,z:-1,ry:-.2,f:'angry',pose:'point'},cam:C.two})],
+['mia',"Leo! The battery is *low!*",.4,[['alarm',-.8],['alarm',.05]],k({bat:1,con:'mia',mia:{...O,f:'panic',pose:'carry'},cam:{...C.cl(0,-.1,39),shake:.06}})],
+['',"",1.5,[['whoosh',.1],['whoosh',.7]],k({race:1,leo:{...O,ry:1.0,f:'panic',pose:'idle'},mia:{...O,ry:1.0,f:'panic',pose:'idle'},cam:C.wd})],
+['leo',"Almost... got... *it...*",.9,[['riser',.2],['blip',.3],['blip',1.0],['blip',1.6]],k({str:1,leo:{...O,f:'panic',pose:'idle'},cam:{...C.sx,zoom:.14}})],
+['',"",2.0,[['powerdown',.45]],k({quiet:1,all:.5,con:'leo',cr:1,leo:{...O,x:-1.3,z:1.6,ry:.2,f:'shock',pose:'carry'},lee:{...O,x:1.5,z:-.4,f:'flat',pose:'hips'},cam:C.wd})],
+['mia',"Good thing I brought my *own.*",.5,[['sparkle',.15],['blip',.1]],k({quiet:1,con:'pink',all:0,cr:1,mia:{...O,z:3.4,f:'smug',pose:'carry'},cam:{...C.mi,zoom:.05}})],
+['',"",1.5,[['blip',.5],['sparkle',.6]],k({quiet:1,con:'pink',all:0,cr:1,mia:{...O,z:3.4,f:'happy',pose:'carry'},cam:{...C.mi,zoom:.14}})],
+]}};

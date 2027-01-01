@@ -54,3 +54,6 @@
 | 55 | Black Hole Lasso (promo for a browser game) | yes (Dec 30, 2026) |
 | 56 | Low Power Mode (Finn turns gray to save battery, then his best friend has news) | no: waiting for a real voice recording. Don't post or remake it. |
 | 57 | 999% Battery (the goose bites Finn and they swap batteries; he learns she honks at night because she is lonely; then Grandpa Pops gets the 999%) | yes (Dec 31, 2026) |
+| 58 | Respawn at the Lunch Table (owner's own script: fall and respawn at lunch, banana TRAP, checkpoint) | yes (Jan 1, 2027) |
+| 59 | My Health Bar Is Showing (owner's own script: kind words heal, helping costs health) | yes (Jan 1, 2027) |
+| 60 | Pressing Pause Freezes Teacher (owner's own script: a controller pauses people) | yes (Jan 1, 2027) |
