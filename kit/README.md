@@ -24,7 +24,7 @@ account ids, emails, keys or analytics. This repository is public.
 ## Script format
 `castN = {story:{speaker:[voice, pitch, speed]}}`, `musicN = {story:{key:0-6, bpm:108-120}}`,
 `scriptN = {story:C=>[ [speaker, "Text with one *big* word.", gapAfterSeconds, [['sfx', offset]], shot], ... ]}`
-- A negative sound offset counts from the end of the line. Speaker `''` with text `""` is a silent beat; the gap is its length.
+- A negative sound offset counts from the end of the line; `'e.2'` means .2 seconds after the line ends. Speaker `''` with text `""` is a silent beat; the gap is its length.
 - shot: `set` 'hall' or 'class', one entry per character (`{vis,x,y,z,ry,f,pose,blush,shake}`), `cam`, `lines:1` speed lines,
   `em:[['hearts','name']]`, plus any flags your scene reads. Character state CARRIES to the next shot, so reset everyone
   (the `c()` helper with `off` does this).
@@ -35,7 +35,7 @@ account ids, emails, keys or analytics. This repository is public.
 - Faces: smile happy sad angry shock panic smug flat love off.
   Poses: idle talk wave point up shock hips hide shy cross think heart cheer slump0 slump carry push hold give give2 stoop.
 - Sounds: whoosh pop ding coin blip boing thud clang sparkle womp riser shrink powerdown rewind alarm sizzle splash fire
-  hum float bub honk quack bark clap laugh ooh aww.
+  hum float bub honk quack bark clap laugh ooh aww hic.
 
 ## Scene format
 Each story returns `{set0,C,cast,wipe,col,hook,update,overlay}`. `avatar({skin,shirt,pants,shoe,hair,face,print,extra})` from
@@ -62,6 +62,9 @@ The world: everybody has a battery over their head. It drops when they do things
 - **The teacher**: nameless, tired, funny.
 `scenes23.js` swap has reusable parts: `sw:[a,b,t]` makes two batteries fly across and trade places, anybody over 900 gets
 spiky hair and lightning, `night` turns the lights off, `sit` seats Finn on the floor, and `capY` moves a shot's caption.
+`scenes25.js` hiccups has more reusable parts: `hic:[['finn',t,n]]` makes a character hiccup and lands on battery number n (they
+fall flat at 5 or less and leap at 90 or more), `ball:'play'` is a game of catch, `sit:1` seats Finn and Pops on the grass,
+`set:'yard'` is Grandpa's yard, `eve:1` or `soft:1` makes it sunset, and `stuck` puts Finn's head through the ceiling.
 How to build them: `const b=scenes5.battery(S),cast=b.cast` (see `scenes22.js` lowpower and `scenes19.js` thief), then draw
 batteries with `batt()` from scenes19.js. Keep their looks the same every time. `graying()` in scenes22.js drains one
 character's colour.
@@ -79,6 +82,12 @@ computer voice. Never commit rec/: this repository is public.
   (Saying Sorry Makes You Shrink). Both are one kid with one rule, and short titles. Keep building on the battery world.
 - Most people who leave do it in the first 4 seconds, so the first shot has to change something on screen.
 - Weaker: openings that introduce a list of people (The Battery Thief's suspects) and long "At My School..." titles.
+- Week ending Jan 1, 2027: the first battery story is still far ahead on YouTube. On TikTok the best finished videos are the
+  30-37 second ones about one kid's body changing (Don't Get Jealous, Don't Blush, Too Many Arms, Big Head). About twice as
+  many people finish them as the 50-60 second "At My School..." ones. Aim for 32-40 seconds.
+- On the first battery story most of the leaving happens in the first 10% of the video, then it holds steady. Spend the most
+  effort on the first shot.
+- The owner also made a long video about the goose's battery hitting 0. Don't make that story again.
 - Don't lean on the same twist every time. "The other person secretly has the same problem" was used in Don't Blush and
   The Magnet, so avoid it for a while.
 

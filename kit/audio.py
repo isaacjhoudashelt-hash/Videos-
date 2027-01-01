@@ -83,6 +83,8 @@ def sfx(n):
         p,t=nb(520,60,1.1);return sum(np.sin(p*k)/k for k in(1,2,3))*np.minimum(1,(1.1-t)/.2)*.2
     if n=='hum':
         t=T(1.6);return (np.sign(np.sin(2*np.pi*95*t))*.12+lp(rng.normal(size=len(t)),.15)*.35)*np.minimum(1,t/.2)*np.minimum(1,(1.6-t)/.3)*.6
+    if n=='hic': # a hiccup: quick rising squeak that stops dead
+        p,t=nb(300,820,.13);a=sum(np.sin(p*k)*np.exp(-((k*480-1100)/800)**2) for k in range(1,9))*np.minimum(1,t/.006)*np.minimum(1,(.13-t)/.008);b,u=nb(240,150,.07);return np.concatenate([a*.75,np.sin(b)*np.exp(-u*40)*.4])
     if n=='boing':
         t=T(.4);return np.sin(2*np.pi*np.cumsum(230+190*t/.4+70*np.sin(2*np.pi*13*t))/R)*np.exp(-t*7)*.4
     if n=='quack': return bird(330,240,.2,1100)
@@ -206,6 +208,7 @@ for name,v in V.items():
     for l,(who,_,gap,fx,fl) in zip(lines,v['lines']):
         if name in('words','pres','song') and who in('leo','rich','ruby','dot','bank') and not fl['free']:fx=fx+[['coin',w[1]-l['t']+.05] for w in l['words']]
         for n,o in fx:
+            if isinstance(o,str):o=(l['d'] or 0)+float(o[1:])  # 'e.2' = .2 s after the line ends
             s=sfx(n);k=max(0,int((l['t']+(o if o>=0 else (l['d'] or 0)+o)) *R));s=s[:len(fxb)-k];fxb[k:k+len(s)]+=s*(.26 if l['d'] and -.05<=o<l['d']-.1 else .42)
     env=[float(np.sqrt(np.mean(vox[int(f/30*R):int((f+1.5)/30*R)]**2))) for f in range(N)]
     m=max(env) or 1;env=[round(min(1,e/m*1.5),2) for e in env]
