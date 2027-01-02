@@ -71,6 +71,20 @@ character's colour.
 Real voice recordings: put them in `rec/STORY/07.wav` (the number is the script line) and audio.py uses them instead of the
 computer voice. Never commit rec/: this repository is public.
 
+## Town stories (the main style now: copy script26.js + scenes26.js)
+The owner asked for one video a day like "My Cloud Only Cries". Read `script26.js` and `scenes26.js` before writing a new one.
+- The shape: a fast narrator (`fvo`) explains ONE strange rule about the town in the first line, 3-4 funny townspeople show it, Finn is
+  the worst at it, something goes wrong, the adults fail in quick funny ways, Finn's weakness saves everybody, one honest quiet
+  moment, then a last joke from the goose. Something big must already be moving in the first frame.
+- A new shot every 1-3 seconds and every camera moves. `q(x,z,{a,d,h,l,f, a2,d2,h2,l2})` orbits a point from a to a2; `cams:[{at:0,...},
+  {w:4,...}]` cuts when word 4 of the line is said. main.js supports this (`p2`, `l2`, `end`).
+- Reusable from scenes26.js: `townSet()` (bakery, town hall, plaza) and `people()` (baker, mayor, coach). Finn, Skye, Dave and the
+  teacher come from `scenes5.battery(S)`; hide the ones you don't use (`c.g.visible=false`), Grandpa Pops too, or they stand in every shot.
+- Captions sit about 1/5 of the picture height below the middle. Aim `l` low enough that the face is above them, or move them with `capY`.
+- Extra sounds: `rain` (3 s) and `boom` (thunder). Loud sounds on top of a short line hide it, so place them after the line (`'e.05'`).
+- Keep the front of the plaza clear of tall props; they block the first shot.
+- No batteries over heads in town stories; that is the other world.
+
 ## What works on this channel (update as new numbers come in)
 - Short titles: 2-4 words and one emoji. One simple rule, shown in the first 2 seconds.
 - A number over people's heads or a body that changes, getting worse and worse. Embarrassment and crush moments.

@@ -85,6 +85,10 @@ def sfx(n):
         t=T(1.6);return (np.sign(np.sin(2*np.pi*95*t))*.12+lp(rng.normal(size=len(t)),.15)*.35)*np.minimum(1,t/.2)*np.minimum(1,(1.6-t)/.3)*.6
     if n=='hic': # a hiccup: quick rising squeak that stops dead
         p,t=nb(300,820,.13);a=sum(np.sin(p*k)*np.exp(-((k*480-1100)/800)**2) for k in range(1,9))*np.minimum(1,t/.006)*np.minimum(1,(.13-t)/.008);b,u=nb(240,150,.07);return np.concatenate([a*.75,np.sin(b)*np.exp(-u*40)*.4])
+    if n=='rain': # steady downpour, about 3 seconds
+        t=T(3.1);z=rng.normal(size=len(t));return (lp(z,.5)*.33+lp(rng.normal(size=len(t)),.05)*.8)*np.minimum(1,t/.06)*np.minimum(1,(3.1-t)/1.0)*(.9+.1*np.sin(2*np.pi*1.3*t))*.75
+    if n=='boom': # thunder
+        t=T(1.9);return lp(lp(rng.normal(size=len(t)),.03),.06)*11*np.minimum(1,t/.01)*np.exp(-t*2.1)*(.7+.3*np.sin(2*np.pi*6*t))+np.sin(2*np.pi*np.cumsum(70-25*t/1.9)/R)*np.exp(-t*3)*.7
     if n=='boing':
         t=T(.4);return np.sin(2*np.pi*np.cumsum(230+190*t/.4+70*np.sin(2*np.pi*13*t))/R)*np.exp(-t*7)*.4
     if n=='quack': return bird(330,240,.2,1100)

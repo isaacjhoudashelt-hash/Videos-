@@ -58,3 +58,4 @@
 | 59 | My Health Bar Is Showing (owner's own script: kind words heal, helping costs health) | yes (Jan 1, 2027) |
 | 60 | Pressing Pause Freezes Teacher (owner's own script: a controller pauses people) | yes (Jan 1, 2027) |
 | 61 | Battery Hiccups (every hiccup gives Finn a random battery number, the hiccups jump to Grandpa Pops, who finally plays catch, then to the goose, who blasts off) | no: made Jan 1, 2027, but 3 videos were already up that day. Sent to the owner. |
+| 62 | My Cloud Only Cries (everybody has a cloud that rains what they think about; Finn's rain saves the bakery; Dave comes back; the goose's cloud rains birthday candles) | no: sent to the owner Jan 2, 2027, who posts it. Don't post it again. |
